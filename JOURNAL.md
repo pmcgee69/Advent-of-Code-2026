@@ -12,11 +12,15 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | # | Date | Asked by | What | State |
 |---|---|---|---|---|
 | L1 | 6 Dec | day 1 | Counting each value: the array library had nothing that groups or counts | `Sort`, `ChunkBy`, `Reduce` added to Delf's algorithms library (Delf `1f81348`) |
-| L2 | 6 Dec | day 1 | A generic `Counts<T>` built from `ChunkBy(_=_)` needs `=` on any `T`; Delphi refuses it (E2015) and Delf's `Eq` constraint isn't built | open: `Counts` on `Integer` for now (Delf's `todo-constraints.md`) |
+| L2 | 6 Dec | day 1 | **`Eq`**: a generic `Counts<T>` built from `ChunkBy(_=_)` needs `=` on any `T`; Delphi refuses it (E2015) and Delf's `Eq` constraint isn't built | open: `Counts` on `Integer` for now (Delf's `todo-constraints.md`) |
 | L3 | 6 Dec | day 1 | `Writeln('{} …', X)` without the inner brackets prints the `{}` as text, silently; the form is `Writeln( ('{} …', X) )` | open: a hint from delfc would catch it |
 | L4 | 6 Dec | day 1 | `Take(3)` gives a span, and the library's operations take arrays: a span goes through `ToArray` first | open (Delf's `todo-algorithms-span.md`, "Not yet") |
 | L5 | 6 Dec | day 1 | Taking a tuple apart in a lambda's parameters, the user's `λ(_, c) -> c` for the count of a `(value, count)` pair. delfc reads two parameters: "the lambda takes 2 parameter(s), '((Integer, Integer)) -> K' expects 1" (predicted). Delf takes tuples apart in `const (A, B) :=` and `for const (I, X) in`, not yet here | open: a language feature |
-| L6 | 6 Dec | day 1 | An operation defined inline, its function and identity together (the user: "not a record, a tuple, so it can be defined inline .. but we have Spontaneous records"). On a plain record it works: `(F: _*_; Identity: 1)` gives 24 (predicted, dcc64). On a generic `TOp<T>`: "record literals for generic records (TOp<…>) are not in the Delf Compiler" (predicted) | open: a language feature |
+| L6 | 6 Dec | day 1 | An operation defined inline, its function and identity together (the user: "not a record, a tuple, so it can be defined inline .. but we have Spontaneous records"). On a plain record it works: `(F: _*_; Identity: 1)` gives 24 (predicted, dcc64). On a generic `TOp<T>`: "record literals for generic records (TOp<…>) are not in the Delf Compiler" (predicted) | open: a language feature (**`Op<T>`**) |
+| L7 | 6 Dec | day 1 | **`Reduce` and its family**: the user, *"We won't just have reduce. Reduce ready to use .. accumulate or fold, provide all the details"*. `Reduce(Xs, Op)` takes a ready-made operation that knows its identity (*"define mult as (_*_)"*; a table of identities per type and operation, the user's *"dict for default T & op"*: `Mult` 1, `Plus` 0); `Accumulate` / `Fold` take a start value and a function. Before that, `Reduce` without a start value: *"Reduce auto defaults to default(T)"* | decided in outline; to settle: today's `Reduce(Xs, Init, F)` renamed `Accumulate`, `Fold` or both; whether a bare `Reduce(Xs, F)` stays |
+| L8 | 6 Dec | day 1 | One `Mult` for every number type: Delphi can't write `*` on a generic `T`, so each operation exists per type until Delf has a `Num` constraint | open (Delf's `todo-constraints.md`) |
+| L9 | 6 Dec | day 1 | Picking a field from each item, Claude's sketch `.Map(.Value)`: not Delf syntax. Whether `_.Value` works as a hole is untested | open: test it |
+| L10 | 6 Dec | day 1 | delfc writes its output even after reporting errors; dcc then reports the untranslated Delf (15 errors from the L5 test) | open: existing behaviour, noted |
 
 ### Delf → AoC: what the language changed in how it's written
 
@@ -25,6 +29,7 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | A1 | 6 Dec | The input is a Delf unit of its own (`AoC2026_N_Data.delf`), a typed constant array: no file reading |
 | A2 | 6 Dec | A day's program is a `.delf`, and the `.dpr` beside it is two lines, the only Delphi in the project |
 | A3 | 6 Dec | Algorithms are composed from the library's primitives (C++'s names), not written by hand for the day |
+| A4 | 6 Dec | Day 1 as a pipeline, in the user's order (*"The final step will be take(3).map(mult)"*, then *"Map value before take 3"*, *"Reduce without "1""*): `Counts(IDs)`, sort by count, `Map` to the IDs, `Take(3)`, `Reduce(Mult)` |
 
 ## Log
 
@@ -58,3 +63,15 @@ in a sub library"*), on `Integer` until Delf has `Eq` (L2).
 **Next, in the user's words**: *"We'll prob have aliases. StableSort for a start."* and *"we'll
 solve it one way, then zip(data,iota) etc"*: each day solved more than one way, each way using a
 different part of the library.
+
+**Day 1's pipeline, and what it asked of the language.** Writing the rewrite out step by step
+turned up four language questions in an hour:
+- *"Lambda (_,c)->c"*, then *"Lambda have to be able to operate on tuples"*: taking a tuple apart in
+  a lambda's parameters (L5);
+- `Reduce` without a start value (*"auto defaults to default(T)"*), then the identity by type and
+  operation (*"has a dict for default T & op"*), then named operations (*"define mult as
+  (_*_)"*) and the family's split: *"Reduce ready to use .. accumulate or fold, provide all the
+  details"* (L7);
+- the operation as a value defined inline: *"not a record, a tuple, so it can be defined inline ..
+  but we have Spontaneous records"*. They work for a plain record, not yet a generic one (L6);
+- `Eq` (L2) and `Num` (L8), for the generic versions of `Counts` and `Mult`.
