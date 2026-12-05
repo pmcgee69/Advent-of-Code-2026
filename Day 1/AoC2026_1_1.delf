@@ -1,0 +1,20 @@
+{$APPTYPE CONSOLE}
+program AoC2026_1_1;
+
+{ Advent of Code 2026, day 1, part 1.
+
+  The Elves' crates hold a list of IDs. The three IDs that appear most often must be the
+  gizmos, contraptions and apparatuses. Answer: those three IDs multiplied together.
+
+  Tally (AoC2026.Algo) counts each ID, the most frequent first; the first three are the ones. }
+
+uses
+  System.SysUtils, AoC2026.Algo, AoC2026_1_Data;
+
+begin
+  const Counts := Tally(IDs);
+  for var I := 0 to 2 do
+    Writeln( ('{} appears {} times', Counts[I].Value, Counts[I].Times) );
+  Writeln( ('Product: {}', Int64(Counts[0].Value) * Counts[1].Value * Counts[2].Value) );
+  Readln;
+end.

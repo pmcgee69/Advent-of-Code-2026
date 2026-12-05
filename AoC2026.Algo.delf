@@ -1,0 +1,54 @@
+unit AoC2026.Algo;
+
+{ The algorithms Advent of Code 2026 needs, in Delf, added to as the days go: each one general,
+  so it may move into Delf's own library later.
+
+  Tally (day 1): how often each value appears, the most frequent first. }
+
+interface
+
+uses
+  System.Generics.Collections, System.Generics.Defaults;
+
+type
+  TTally<T> = record
+    Value: T;
+    Times: Integer;
+  end;
+
+{ Each distinct value of Xs and how many times it appears, the most frequent first (values that
+  appear equally often in no particular order). }
+function Tally<T>(const Xs: TArray<T>): TArray<TTally<T>>;
+
+implementation
+
+function Tally<T>(const Xs: TArray<T>): TArray<TTally<T>>;
+begin
+  SetLength(Result, 0);
+  const Slot = TDictionary<T, Integer>.Create;      // a value -> its place in Result
+  try
+    for var X in Xs do
+    begin
+      var I: Integer;
+      if Slot.TryGetValue(X, I) then
+        Inc(Result[I].Times)
+      else
+      begin
+        I := Length(Result);
+        Slot.Add(X, I);
+        SetLength(Result, I + 1);
+        Result[I].Value := X;
+        Result[I].Times := 1;
+      end;
+    end;
+  finally
+    Slot.Free;
+  end;
+  TArray.Sort<TTally<T>>(Result, TComparer<TTally<T>>.Construct(
+    function(const A, B: TTally<T>): Integer
+    begin
+      Result := B.Times - A.Times;
+    end));
+end;
+
+end.
