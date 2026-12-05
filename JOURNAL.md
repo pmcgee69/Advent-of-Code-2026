@@ -30,6 +30,7 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | A1 | 6 Dec | The input is a Delf unit of its own (`AoC2026_N_Data.delf`), a typed constant array: no file reading |
 | A2 | 6 Dec | A day's program is a `.delf`, and the `.dpr` beside it is two lines, the only Delphi in the project |
 | A3 | 6 Dec | Algorithms are composed from the library's primitives (C++'s names), not written by hand for the day |
+| A5 | 6 Dec | Part 2 (the three *least* common) was part 1 with one comparison turned round, `B - A` to `A - B`: the library's pieces made the second part a one-line change |
 | A4 | 6 Dec | Day 1 as a pipeline, in the user's order (*"The final step will be take(3).map(mult)"*, then *"Map value before take 3"*, *"Reduce without "1""*): `Counts(IDs)`, sort by count, `Map` to the IDs, `Take(3)`, `Reduce(Mult)` |
 
 ## Log
@@ -94,3 +95,8 @@ Built by MSBuild through the project, the same three IDs and product as the firs
 (predicted). Where it reads worse than it should, the journal's rows say why: the tuple lambdas
 spell out `(Integer, Integer)` and index with `P[1]` (L5), and `.ToArray` sits between `Take` and
 `Reduce` (L4).
+
+**Day 1, part 2**: the three least common IDs, multiplied. `AoC2026_1_2`, part 1's program with the
+comparison turned round (A5), and the first four counts printed, so a tie for third place would
+show: 1, 1, 2, then 3, no tie. Built through its project first time; the answer found by the Delf
+program, nothing worked out beforehand.

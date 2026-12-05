@@ -35,4 +35,4 @@ variable says.
 
 | Day | Part 1 | Part 2 |
 |---|---|---|
-| 1 | ✅ the three most common IDs, multiplied: `Counts`, `SortBy`, `Map`, `Take`, `Reduce(Mult)` | |
+| 1 | ✅ the three most common IDs, multiplied: `Counts`, `SortBy`, `Map`, `Take`, `Reduce(Mult)` | ✅ the three least common: part 1 sorted the other way |
