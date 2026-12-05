@@ -1,0 +1,58 @@
+# Journal: Advent of Code 2026 and Delf
+
+*The user, 6 Dec 2026: "Keep a journal for aoc development and it's effect on the language and
+vice versa". Dated entries, newest last; each says what AoC asked of Delf, and what Delf changed
+in how AoC gets written. Delf: [github.com/pmcgee69/DelfPascal](https://github.com/pmcgee69/DelfPascal);
+its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's repository.*
+
+## Running tables
+
+### AoC → Delf: what the puzzles asked of the language
+
+| # | Date | Asked by | What | State |
+|---|---|---|---|---|
+| L1 | 6 Dec | day 1 | Counting each value: the array library had nothing that groups or counts | `Sort`, `ChunkBy`, `Reduce` added to Delf's algorithms library (Delf `1f81348`) |
+| L2 | 6 Dec | day 1 | A generic `Counts<T>` built from `ChunkBy(_=_)` needs `=` on any `T`; Delphi refuses it (E2015) and Delf's `Eq` constraint isn't built | open: `Counts` on `Integer` for now (Delf's `todo-constraints.md`) |
+| L3 | 6 Dec | day 1 | `Writeln('{} …', X)` without the inner brackets prints the `{}` as text, silently; the form is `Writeln( ('{} …', X) )` | open: a hint from delfc would catch it |
+| L4 | 6 Dec | day 1 | `Take(3)` gives a span, and the library's operations take arrays: a span goes through `ToArray` first | open (Delf's `todo-algorithms-span.md`, "Not yet") |
+
+### Delf → AoC: what the language changed in how it's written
+
+| # | Date | What |
+|---|---|---|
+| A1 | 6 Dec | The input is a Delf unit of its own (`AoC2026_N_Data.delf`), a typed constant array: no file reading |
+| A2 | 6 Dec | A day's program is a `.delf`, and the `.dpr` beside it is two lines, the only Delphi in the project |
+| A3 | 6 Dec | Algorithms are composed from the library's primitives (C++'s names), not written by hand for the day |
+
+## Log
+
+### 3 Dec: the first Delf project in the IDE
+
+DelfIDE gained File › New › Other › Delf, with Delf Unit. Its first use was `AOC\2026\Day 1`, a
+plain console project: the unit was added to the project as `<None>`, and Save As under the
+project's name made a unit wearing the program's name. What was missing was a Delf *program*:
+Delf Program came the same evening (another session).
+
+### 6 Dec: AoC becomes the demo, and the library's test bed
+
+The user, on what demos Delf best: *"the best demo ... is the upgrading devcpp units"*, then
+*"Actually I forgot my prob even better option .. i will be doing Advent of Code in delf"*. This
+repository was made the same day, public like 2022 and 2024.
+
+**Day 1, part 1** (the three most common IDs, multiplied): solved first with a hand-written
+`Tally` (a dictionary, then a sort), in `AoC2026.Algo.delf`. Two slips of Claude's: the `{}`
+format written without its inner brackets (L3), and the answer worked out in Python before the
+Delf was written. The user: *"Don't work out the answer first."* From then on the Delf program is
+where an answer is found.
+
+**The algorithms library.** The user: *"We're building the algorithm library. No corpus tests.
+Just aoc."*, then *"to mirror the c++ library. If we define tally it will be by using sort &
+accumulate or etc"*. Names were read from Conor Hoekstra's Hoogle Translate table, which groups
+each algorithm's names across languages, and chosen by the user: *"Sort, Chunkby, Reduce,
+Counts"*. `Counts` over `Tally`, since APL's *tally* is a count of items. The three primitives
+went into Delf (L1); `Counts` belongs in this repository's sub-library (*"Tally can live in aoc,
+in a sub library"*), on `Integer` until Delf has `Eq` (L2).
+
+**Next, in the user's words**: *"We'll prob have aliases. StableSort for a start."* and *"we'll
+solve it one way, then zip(data,iota) etc"*: each day solved more than one way, each way using a
+different part of the library.

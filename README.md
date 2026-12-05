@@ -9,6 +9,9 @@ system it should have had, translated to plain Delphi and built by Delphi's own 
   C++Builder), [2024](https://github.com/pmcgee69/Advent-of-Code-2024) (Delphi, and its day 1
   later became one of Delf's demos).
 
+**[`JOURNAL.md`](JOURNAL.md)**: the journal of this year's work and its effect on Delf, and Delf's
+on it.
+
 ## Layout
 
 - `Day N/`: one folder a day. Each part is its own project, `AoC2026_N_1` and `AoC2026_N_2`:
