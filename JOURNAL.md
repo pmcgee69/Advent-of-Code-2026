@@ -32,7 +32,7 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | A2 | 6 Dec | A day's program is a `.delf`, and the `.dpr` beside it is two lines, the only Delphi in the project |
 | A3 | 6 Dec | Algorithms are composed from the library's primitives (C++'s names), not written by hand for the day |
 | A5 | 6 Dec | Part 2 (the three *least* common) was part 1 with one comparison turned round, `B - A` to `A - B`: the library's pieces made the second part a one-line change |
-| A6 | 6 Dec | A second way through the same library (the user: *"Also do the zip case, create iota or maybe seq"*): `Zip(S, Iota(N))`, `Filter` for where runs start, `Pairwise` for their lengths. No new library code: `Iota`, `Zip` and `Pairwise` were there since November |
+| A6 | 6 Dec | A second way through the same library (the user: *"Also do the zip case, create iota or maybe seq"*): `Zip(S, Iota(N))`, `Filter` for where runs start, `Pairwise` for their lengths. No new library code: `Iota`, `Zip` and `Pairwise` were there since November. Its project then deleted (the user: *"Zip solution is just one more line in same file"*, *"1_1_zip = delete"*); the code is in the log below |
 | A4 | 6 Dec | Day 1 as a pipeline, in the user's order (*"The final step will be take(3).map(mult)"*, then *"Map value before take 3"*, *"Reduce without "1""*): `Counts(IDs)`, sort by count, `Map` to the IDs, `Take(3)`, `Reduce(Mult)` |
 
 ## Log
