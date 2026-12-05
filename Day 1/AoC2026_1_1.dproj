@@ -42,7 +42,7 @@
     <PropertyGroup Condition="'$(Base)'!=''">
         <SanitizedProjectName>AoC2026_1_1</SanitizedProjectName>
         <DCC_Namespace>System;$(DCC_Namespace)</DCC_Namespace>
-        <DCC_UnitSearchPath>..;$(DelfHome)\poc\runtime;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>..\Lib;$(DelfHome)\poc\runtime;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_ExeOutput>.\$(Platform)\$(Config)</DCC_ExeOutput>
         <DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
         <PreBuildEvent><![CDATA[set PYTHONPATH=$(DelfHome)\poc
@@ -71,7 +71,7 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <None Include="AoC2026_1_1.delf"/>
         <None Include="AoC2026_1_1.delf.inc"/>
         <None Include="AoC2026_1_Data.delf"/>
-        <None Include="..\AoC2026.Algo.delf"/>
+        <None Include="..\Lib\AoC2026.Lib.delf"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

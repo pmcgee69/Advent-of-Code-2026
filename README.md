@@ -19,8 +19,9 @@ on it.
   - `AoC2026_N_Data.delf`, the day's puzzle input as a unit of its own;
   - `AoC2026_N_P.dpr`, two lines: `program AoC2026_N_P;` and an include of what delfc writes
     from the `.delf`. It's the only Delphi in the project, and it never changes.
-- `AoC2026.Algo.delf`: the algorithms the days need, written generally and added to as we go,
-  so they can move into Delf's own library later. Day 1 added `Tally`.
+- `Lib/AoC2026.Lib.delf`: this year's sub-library, algorithms composed from Delf's algorithms
+  library (which AoC is building: `Sort`, `ChunkBy`, `Reduce`, …, after C++'s), not written by
+  hand. Day 1 added `Counts`.
 
 ## Building
 
@@ -34,4 +35,4 @@ variable says.
 
 | Day | Part 1 | Part 2 |
 |---|---|---|
-| 1 | ✅ the three most common IDs, multiplied (`Tally`) | |
+| 1 | ✅ the three most common IDs, multiplied: `Counts`, `SortBy`, `Map`, `Take`, `Reduce(Mult)` | |

@@ -17,10 +17,11 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | L4 | 6 Dec | day 1 | `Take(3)` gives a span, and the library's operations take arrays: a span goes through `ToArray` first | open (Delf's `todo-algorithms-span.md`, "Not yet") |
 | L5 | 6 Dec | day 1 | Taking a tuple apart in a lambda's parameters, the user's `λ(_, c) -> c` for the count of a `(value, count)` pair. delfc reads two parameters: "the lambda takes 2 parameter(s), '((Integer, Integer)) -> K' expects 1" (predicted). Delf takes tuples apart in `const (A, B) :=` and `for const (I, X) in`, not yet here | open: a language feature |
 | L6 | 6 Dec | day 1 | An operation defined inline, its function and identity together (the user: "not a record, a tuple, so it can be defined inline .. but we have Spontaneous records"). On a plain record it works: `(F: _*_; Identity: 1)` gives 24 (predicted, dcc64). On a generic `TOp<T>`: "record literals for generic records (TOp<…>) are not in the Delf Compiler" (predicted) | open: a language feature (**`Op<T>`**) |
-| L7 | 6 Dec | day 1 | **`Reduce` and its family**: the user, *"We won't just have reduce. Reduce ready to use .. accumulate or fold, provide all the details"*. `Reduce(Xs, Op)` takes a ready-made operation that knows its identity (*"define mult as (_*_)"*; a table of identities per type and operation, the user's *"dict for default T & op"*: `Mult` 1, `Plus` 0); `Accumulate` / `Fold` take a start value and a function. Before that, `Reduce` without a start value: *"Reduce auto defaults to default(T)"* | decided in outline; to settle: today's `Reduce(Xs, Init, F)` renamed `Accumulate`, `Fold` or both; whether a bare `Reduce(Xs, F)` stays |
+| L7 | 6 Dec | day 1 | **`Reduce` and its family**: the user, *"We won't just have reduce. Reduce ready to use .. accumulate or fold, provide all the details"*. `Reduce(Xs, Op)` takes a ready-made operation that knows its identity (*"define mult as (_*_)"*; a table of identities per type and operation, the user's *"dict for default T & op"*: `Mult` 1, `Plus` 0); `Accumulate` / `Fold` take a start value and a function. Before that, `Reduce` without a start value: *"Reduce auto defaults to default(T)"* | `Reduce(Xs, Op)` built on `Integer`, with `TOp`, `Mult` and `Plus` (Delf, 6 Dec); an operation inline as `(F: _*_; Identity: 1)` works. Later (the user: *"Later problem"*): today's `Reduce(Xs, Init, F)` renamed `Accumulate`, `Fold` or both; whether a bare `Reduce(Xs, F)` stays |
 | L8 | 6 Dec | day 1 | One `Mult` for every number type: Delphi can't write `*` on a generic `T`, so each operation exists per type until Delf has a `Num` constraint | open (Delf's `todo-constraints.md`) |
 | L9 | 6 Dec | day 1 | Picking a field from each item, Claude's sketch `.Map(.Value)`: not Delf syntax. Whether `_.Value` works as a hole is untested | open: test it |
 | L10 | 6 Dec | day 1 | delfc writes its output even after reporting errors; dcc then reports the untranslated Delf (15 errors from the L5 test) | open: existing behaviour, noted |
+| L11 | 6 Dec | day 1 | A library routine passed bare to another, `Xs.Reduce(Mult)`: delfc wrote `Mult` unqualified, and dcc couldn't find it (Claude predicted it would work) | fixed in delfc: as an argument to a library routine, it becomes `TArrays.Mult` |
 
 ### Delf → AoC: what the language changed in how it's written
 
@@ -75,3 +76,21 @@ turned up four language questions in an hour:
 - the operation as a value defined inline: *"not a record, a tuple, so it can be defined inline ..
   but we have Spontaneous records"*. They work for a plain record, not yet a generic one (L6);
 - `Eq` (L2) and `Num` (L8), for the generic versions of `Counts` and `Mult`.
+
+**Day 1 on the library.** The user: *"You havent made anything"*; then, of the 500-case test
+suite, *"No. No 500 tests. Make the example"*. Built: `TOp`, `Mult`, `Plus` and `Reduce(Xs, Op)` in
+Delf (L7), one delfc fix (L11); `Lib/AoC2026.Lib.delf` with `Counts` as `Sort`, `ChunkBy(_=_)`, and
+each run's first value and length; `AoC2026.Algo.delf` and its hand-written `Tally` removed. Day 1
+is now:
+
+```pascal
+const ByCount := Counts(IDs).SortBy(λ(P: (Integer, Integer)) -> P[1],
+                                    λ(A, B: Integer) -> B - A);
+const Top3 := ByCount.Map(λ(P: (Integer, Integer)) -> P[0]).Take(3).ToArray;
+Writeln( ('Product: {}', Top3.Reduce(Mult)) );
+```
+
+Built by MSBuild through the project, the same three IDs and product as the first version
+(predicted). Where it reads worse than it should, the journal's rows say why: the tuple lambdas
+spell out `(Integer, Integer)` and index with `P[1]` (L5), and `.ToArray` sits between `Take` and
+`Reduce` (L4).

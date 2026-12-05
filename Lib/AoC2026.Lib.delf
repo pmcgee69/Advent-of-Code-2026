@@ -1,0 +1,23 @@
+unit AoC2026.Lib;
+
+{ AoC 2026's own sub-library: algorithms composed from Delf's library (Sort, ChunkBy, Reduce, ...),
+  not written by hand. The user, 6 Dec: "Tally can live in aoc, in a sub library".
+
+  Counts (day 1): each value with how often it appears, as (value, count), in value order.
+  Hoogle Translate's names for it: Clojure's frequencies, Rust's counts, Mathematica's Counts.
+  On Integer until Delf has an Eq constraint (JOURNAL.md, L2). }
+
+interface
+
+function Counts(const Xs: TArray<Integer>): TArray<(Integer, Integer)>;
+
+implementation
+
+function Counts(const Xs: TArray<Integer>): TArray<(Integer, Integer)>;
+begin
+  Result := Xs.Sort
+              .ChunkBy(_=_)
+              .Map(λ(Run: TArray<Integer>) -> (Run[0], Length(Run)));
+end;
+
+end.
