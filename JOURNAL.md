@@ -31,6 +31,7 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | A2 | 6 Dec | A day's program is a `.delf`, and the `.dpr` beside it is two lines, the only Delphi in the project |
 | A3 | 6 Dec | Algorithms are composed from the library's primitives (C++'s names), not written by hand for the day |
 | A5 | 6 Dec | Part 2 (the three *least* common) was part 1 with one comparison turned round, `B - A` to `A - B`: the library's pieces made the second part a one-line change |
+| A6 | 6 Dec | A second way through the same library (the user: *"Also do the zip case, create iota or maybe seq"*): `Zip(S, Iota(N))`, `Filter` for where runs start, `Pairwise` for their lengths. No new library code: `Iota`, `Zip` and `Pairwise` were there since November |
 | A4 | 6 Dec | Day 1 as a pipeline, in the user's order (*"The final step will be take(3).map(mult)"*, then *"Map value before take 3"*, *"Reduce without "1""*): `Counts(IDs)`, sort by count, `Map` to the IDs, `Take(3)`, `Reduce(Mult)` |
 
 ## Log
@@ -100,3 +101,21 @@ spell out `(Integer, Integer)` and index with `P[1]` (L5), and `.ToArray` sits b
 comparison turned round (A5), and the first four counts printed, so a tie for third place would
 show: 1, 1, 2, then 3, no tie. Built through its project first time; the answer found by the Delf
 program, nothing worked out beforehand.
+
+**Day 1, the zip way** (A6): `AoC2026_1_1_Zip`, part 1 without `ChunkBy` or `Counts`:
+
+```pascal
+const S := IDs.Sort;
+const Starts := S.Zip(Iota(N))
+                 .Filter(λ(P: (Integer, Integer)) -> (P[1] = 0) or (S[P[1] - 1] <> P[0]));
+const Lengths := (Starts.Map(λ(P: (Integer, Integer)) -> P[1]) + [N])
+                   .Pairwise(λ(A, B: Integer) -> B - A);
+```
+
+Each ID zipped with its place in the sorted list; a run starts where an ID differs from the one
+before; a run's length is the gap to the next start. Built first time: the same three IDs and
+product as the first way. Claude had expected `+ [N]` (appending to an array) to be where it
+failed: delfc passes it through, and Delphi joins the arrays. `Iota` was there already; a lazy
+`From(0)` (a `Seq`) would do as well, not needed here. The lambda reaching back into `S` by
+index (`S[P[1] - 1]`) is the one awkward line: comparing each item with the one before is what
+`Pairwise` does, but `Pairwise` loses the position.

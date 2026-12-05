@@ -1,0 +1,31 @@
+{$APPTYPE CONSOLE}
+program AoC2026_1_1_Zip;
+
+{ Advent of Code 2026, day 1, part 1, a second way: zip(data, iota) (the user, 6 Dec: "we'll
+  solve it one way, then zip(data,iota) etc").
+
+  The three most common IDs, multiplied, without ChunkBy or Counts: the IDs sorted and each
+  zipped with its position (Iota); a run of equal IDs starts where an ID differs from the one
+  before it; a run's length is the gap to the next start (Pairwise), the last one's to the end. }
+
+uses
+  System.SysUtils, AoC2026_1_Data;
+
+begin
+  const S := IDs.Sort;
+  const N := Length(S);
+  const Starts := S.Zip(Iota(N))
+                   .Filter(λ(P: (Integer, Integer)) -> (P[1] = 0) or (S[P[1] - 1] <> P[0]));
+  const Bounds := Starts.Map(λ(P: (Integer, Integer)) -> P[1]) + [N];
+  const Lengths := Bounds.Pairwise(λ(A, B: Integer) -> B - A);
+  const ByCount := Starts.Map(λ(P: (Integer, Integer)) -> P[0])
+                         .Zip(Lengths)
+                         .SortBy(λ(P: (Integer, Integer)) -> P[1],
+                                 λ(A, B: Integer) -> B - A);
+  const Top3 := ByCount.Map(λ(P: (Integer, Integer)) -> P[0])
+                       .Take(3)
+                       .ToArray;
+  Writeln( ('The three: {}, {} and {}', Top3[0], Top3[1], Top3[2]) );
+  Writeln( ('Product: {}', Top3.Reduce(Mult)) );
+  Readln;
+end.
