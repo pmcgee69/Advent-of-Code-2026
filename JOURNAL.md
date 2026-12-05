@@ -15,6 +15,7 @@ its algorithms library, which AoC is building: `docs/algorithms.md` in Delf's re
 | L2 | 6 Dec | day 1 | A generic `Counts<T>` built from `ChunkBy(_=_)` needs `=` on any `T`; Delphi refuses it (E2015) and Delf's `Eq` constraint isn't built | open: `Counts` on `Integer` for now (Delf's `todo-constraints.md`) |
 | L3 | 6 Dec | day 1 | `Writeln('{} …', X)` without the inner brackets prints the `{}` as text, silently; the form is `Writeln( ('{} …', X) )` | open: a hint from delfc would catch it |
 | L4 | 6 Dec | day 1 | `Take(3)` gives a span, and the library's operations take arrays: a span goes through `ToArray` first | open (Delf's `todo-algorithms-span.md`, "Not yet") |
+| L5 | 6 Dec | day 1 | Taking a tuple apart in a lambda's parameters, the user's `λ(_, c) -> c` for the count of a `(value, count)` pair. delfc reads two parameters: "the lambda takes 2 parameter(s), '((Integer, Integer)) -> K' expects 1" (predicted). Delf takes tuples apart in `const (A, B) :=` and `for const (I, X) in`, not yet here | open: a language feature |
 
 ### Delf → AoC: what the language changed in how it's written
 
