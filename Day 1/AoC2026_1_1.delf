@@ -13,14 +13,20 @@ uses
   System.SysUtils, AoC2026.Lib, AoC2026_1_Data;
 
 begin
-  IdCounts ← Data.Counts.RSortBy(.Count);
 
-  Top3 ← IdCounts.Map(.Value).Take(3).ToArray;
+  // for var d in data.sort do write(d:4);
+  writelns(3);
 
-  Writeln( ('The three: {}, {} and {}', Top3[0], Top3[1], Top3[2]) );
-  Writeln( ('Product: {}', Top3.Reduce(Mult)) );
+  IdCounts ← Data.Counts.RevSortBy(.Count);
+
+  Top ← IdCounts.Map(.Value).Take(3).ToArray;
+
+  Writeln( ('The three: {}, {} and {}', Top[0], Top[1], Top[2]) );
+  Writeln( ('Product: {}', Top.Reduce(mult)) );
 
   Readln;
 end.
+
+
 
 

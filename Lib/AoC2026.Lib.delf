@@ -1,4 +1,4 @@
-unit AoC2026.Lib;
+﻿unit AoC2026.Lib;
 
 { AoC 2026's own sub-library: algorithms composed from Delf's library (Sort, ChunkBy, Map, ...),
   not written by hand. The user, 6 Dec: "Tally can live in aoc, in a sub library".
@@ -69,12 +69,13 @@ begin
   Exit( FPos );
 end;
 
-
 function Counts(const Xs: TArray<Integer>): TArray<TValueCount>;
 begin
-  Result := Xs.Sort
-              .ChunkBy(_=_)
-              .Map(λ(Chunk) -> (Value: Chunk[0]; Count: Chunk.Count));
+  Result := Xs.Sort                                                       //  ( _ = _ )
+
+              .ChunkBy(_=_)                                               //  λ(a,b)-> a=b
+
+              .Map(λ(Chunk) -> (Value: Chunk[0]; Count: Chunk.Count));    //  function(a,b:integer):boolean begin exit(a=b) end
 end;
 
 end.
