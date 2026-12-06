@@ -13,9 +13,9 @@ uses
   System.SysUtils, AoC2026.Lib, AoC2026_1_Data;
 
 begin
-  ByCount ← Counts(Data).SortBy(.Count, λ(a, b) -> b - a);
+  IdCounts ← Data.Counts.RSortBy(.Count);
 
-  Top3 ← ByCount.Map(.Value).Take(3).ToArray;
+  Top3 ← IdCounts.Map(.Value).Take(3).ToArray;
 
   Writeln( ('The three: {}, {} and {}', Top3[0], Top3[1], Top3[2]) );
   Writeln( ('Product: {}', Top3.Reduce(Mult)) );
