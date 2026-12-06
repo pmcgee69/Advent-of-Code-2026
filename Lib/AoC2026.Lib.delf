@@ -15,10 +15,12 @@ type
     Value, Count: Integer;
   end;
 
-  { A cursor round a pattern (day 2's waypoints, roygbv for ever): Next hands out the character at
-    the cursor and moves it on, round and round; it stays there until Reset. Pos counts every step
-    taken, unwrapped. The shape of a record with its own state and the functions that hand things
-    out, from the user's coroutines talk (7 Dec: "a little mini generator that just hands out
+  { A cursor round a pattern (day 2's waypoints, roygbv for ever), standing on one of its
+    characters: Here is that one, Peek the one after, Next steps onto it and hands it out, round
+    and round; it stays there until Reset. Pos counts every step taken, unwrapped. In day 2 the
+    cursor is the robot (the user, 7 Dec: "That cursor IS the robot position here", "Peek is next
+    pos", "Here is this pos"). The shape of a record with its own state and the functions that hand
+    things out, from the user's coroutines talk ("a little mini generator that just hands out
     characters, moves positions and keeps a cursor until it's reset"). }
   TCycler = record
   private
@@ -26,10 +28,11 @@ type
     FPos  : Integer;
     function GetPos: Integer;
   public
-    constructor Create(const Text: string);
-    function Next: Char;        // the character at the cursor, then the cursor one on
-    function Peek: Char;        // the character at the cursor, staying
-    procedure Reset;            // the cursor back to the start
+    constructor Create(const Text: string);   // the cursor on the first character, Pos 0
+    function Here: Char;        // the character the cursor stands on
+    function Peek: Char;        // the one after it, staying
+    function Next: Char;        // one step on, then the character it stands on
+    procedure Reset;            // the cursor back on the first character
     property Pos: Integer read GetPos;
   end;
 
@@ -48,15 +51,20 @@ begin
   FPos := 0;
 end;
 
-function TCycler.Peek: Char;
+function TCycler.Here: Char;
 begin
   Exit( FText[FPos mod Length(FText) + 1] );
 end;
 
+function TCycler.Peek: Char;
+begin
+  Exit( FText[(FPos + 1) mod Length(FText) + 1] );
+end;
+
 function TCycler.Next: Char;
 begin
-  Result := Peek;
   Inc(FPos);
+  Exit( Here );
 end;
 
 procedure TCycler.Reset;
