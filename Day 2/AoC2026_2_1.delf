@@ -3,12 +3,32 @@ program AoC2026_2_1;
 
 { Advent of Code 2026, day 2, part 1.
 
-  (the puzzle, in a sentence or two, once we have it) }
+  Waypoints repeat roygbv for ever; the robot starts on a red one, and each instruction sends it
+  to the next waypoint of that colour. How far does the whole program take it?
+
+  Robot, a TCycler (Lib) on roygbv: its cursor is the robot, starting on the first red. Each
+  instruction steps it on until the waypoint's colour is the one asked for. The distance is how
+  far the cursor has gone. }
 
 uses
   System.SysUtils, AoC2026.Lib, AoC2026_2_Data;
 
+function Travel(const Prog: string): Integer;
 begin
+  var Robot := TCycler.Create('roygbv');          // on the first red
+  for var Colour in Prog do
+    repeat until Robot.Next = Colour;             // a step at a time, to the next of that colour
+  Result := Robot.Pos;
+end;
 
+begin
+  // the puzzle's examples first (a pair of names in for … in needs Zip or Enumerate: a literal
+  // list of pairs isn't Delf yet)
+  Examples: TArray<string> ← ['obbvb', 'roygbv', 'vbgyor', 'vvvvvv'];
+  Expected: TArray<Integer> ← [16, 11, 30, 35];
+  for const (Prog, Want) in Zip(Examples, Expected) do
+    Writeln( ('{}: {} (expected {})', Prog, Travel(Prog), Want) );
+
+  Writeln( ('Distance: {}', Travel(Data)) );
   Readln;
 end.
