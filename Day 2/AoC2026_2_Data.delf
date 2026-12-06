@@ -1,0 +1,9 @@
+﻿unit AoC2026_2_Data;
+
+{ Day 2's puzzle input, once we have it. }
+
+interface
+
+implementation
+
+end.

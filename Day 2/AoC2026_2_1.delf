@@ -1,0 +1,14 @@
+﻿{$APPTYPE CONSOLE}
+program AoC2026_2_1;
+
+{ Advent of Code 2026, day 2, part 1.
+
+  (the puzzle, in a sentence or two, once we have it) }
+
+uses
+  System.SysUtils, AoC2026.Lib, AoC2026_2_Data;
+
+begin
+
+  Readln;
+end.
