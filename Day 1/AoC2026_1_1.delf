@@ -1,4 +1,4 @@
-{$APPTYPE CONSOLE}
+﻿{$APPTYPE CONSOLE}
 program AoC2026_1_1;
 
 { Advent of Code 2026, day 1, part 1.
@@ -13,12 +13,14 @@ uses
   System.SysUtils, AoC2026.Lib, AoC2026_1_Data;
 
 begin
-  const ByCount := Counts(IDs).SortBy(λ(P: (Integer, Integer)) -> P[1],
-                                      λ(A, B: Integer) -> B - A);
-  const Top3 := ByCount.Map(λ(P: (Integer, Integer)) -> P[0])
-                       .Take(3)
-                       .ToArray;
+  ByCount ← Counts(Data).SortBy(.Count, λ(a, b) -> b - a);
+
+  Top3 ← ByCount.Map(.Value).Take(3).ToArray;
+
   Writeln( ('The three: {}, {} and {}', Top3[0], Top3[1], Top3[2]) );
   Writeln( ('Product: {}', Top3.Reduce(Mult)) );
+
   Readln;
 end.
+
+

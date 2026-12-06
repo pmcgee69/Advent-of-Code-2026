@@ -14,13 +14,11 @@ uses
   System.SysUtils, AoC2026.Lib, AoC2026_1_Data;
 
 begin
-  const ByCount := Counts(IDs).SortBy(λ(P: (Integer, Integer)) -> P[1],
-                                      λ(A, B: Integer) -> A - B);
+  ByCount ← Counts(Data).SortBy(.Count, (_-_));
   for var I := 0 to 3 do
-    Writeln( ('{} appears {} times', ByCount[I][0], ByCount[I][1]) );
-  const Bottom3 := ByCount.Map(λ(P: (Integer, Integer)) -> P[0])
-                          .Take(3)
-                          .ToArray;
+    Writeln( ('{} appears {} times', ByCount[I].Value, ByCount[I].Count) );
+
+  Bottom3 ← ByCount.Map(.Value).Take(3).ToArray;
   Writeln( ('Product: {}', Bottom3.Reduce(Mult)) );
   Readln;
 end.
