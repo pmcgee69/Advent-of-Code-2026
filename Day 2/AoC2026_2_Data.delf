@@ -1,6 +1,6 @@
 ﻿unit AoC2026_2_Data;
 
-{ Day 2's puzzle input, once we have it.
+{ Day 2's puzzle input.
 
   The puzzle, part 1, as given (the user, 7 Dec: "put problem in data file .. we'll trim later"):
 
@@ -53,6 +53,22 @@
   would the program cause the robot to travel? }
 
 interface
+
+const
+  // the robot's program: one waypoint colour to a character, 917 of them
+  Data: string =
+    'vvbbyobvroovbrvbyvrbbovobrybvbrvoyorrvbrvroybyoyyvyvrooyoyrobrrrboyvorybybyvboby' +
+    'oyyvboybbrrobvboyorrovyyobrybovbovrvbvbvvbboyrbvyrbvvoybybvbrobyvvrvovooyyboovyb' +
+    'bvyrbovrvyvvbvvvvbrboborvrbbvvbybovoryoboobyvvyvbvryyoooorbovbovorbrbrybrovbrbby' +
+    'vrbbvbbyvboororrbobbyororryrovbobbovobyroybryvvybbbrybvobyvoyyrrbrvbroovryoybroy' +
+    'bvybbbbryvoborbvbboovboovrrvvbbyorbboyvroorobyobyovyrboboyvbvyrvroyyvyvvovrvvvbb' +
+    'vbbbbvbobvvrbroyooryobvoyvyovroyybvyyyoovvborbobyrorrbrryvyyyvovvvyvbbyrrvoyboby' +
+    'robobbobvyovvryvvbbobrrbrbyybooorbboybbrryvvrbbbovyyvvbboobbrvrvobvyvvvrvbrrvvyo' +
+    'byvvrbboyoobobyvyybvoyoobrbvbrrvrbrvbyyyyvrrbyovovvbobyoobvoyrryrryorvrvvbboboyy' +
+    'vobrvybvovovbryyyoobrvrybbryrrbrorvvrvoorbboyooyrvboyooooyoyrorboybbbbbbyvvrrrov' +
+    'byybvryoryovvvrbbbbrbrryooryryobvbvvvybbbbrrrrbbooobrbyobybbboyoryrvobryboyvbryo' +
+    'rrbryoyrrvoyyvbvoyvbvyoyvrbooorvbryoooorvrobobbbrybyvyovvoyyyvoboybyorrooyyvvvob' +
+    'yoybovvborrvyvvbbyvybryooobyvyobbyrbv';
 
 implementation
 
