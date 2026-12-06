@@ -17,7 +17,7 @@ function Counts(const Xs: TArray<Integer>): TArray<(Integer, Integer)>;
 begin
   Result := Xs.Sort
               .ChunkBy(_=_)
-              .Map(λ(Run: TArray<Integer>) -> (Run[0], Length(Run)));
+              .Map(λ(Run) -> (Run[0], Run.Count));
 end;
 
 end.
