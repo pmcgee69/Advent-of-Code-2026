@@ -15,9 +15,60 @@ type
     Value, Count: Integer;
   end;
 
+  { A cursor round a pattern (day 2's waypoints, roygbv for ever): Next hands out the character at
+    the cursor and moves it on, round and round; it stays there until Reset. Pos counts every step
+    taken, unwrapped. The shape of a record with its own state and the functions that hand things
+    out, from the user's coroutines talk (7 Dec: "a little mini generator that just hands out
+    characters, moves positions and keeps a cursor until it's reset"). }
+  TCycler = record
+  private
+    FText : string;
+    FPos  : Integer;
+    function GetPos: Integer;
+  public
+    constructor Create(const Text: string);
+    function Next: Char;        // the character at the cursor, then the cursor one on
+    function Peek: Char;        // the character at the cursor, staying
+    procedure Reset;            // the cursor back to the start
+    property Pos: Integer read GetPos;
+  end;
+
 function Counts(const Xs: TArray<Integer>): TArray<TValueCount>;
 
 implementation
+
+uses
+  System.SysUtils;
+
+constructor TCycler.Create(const Text: string);
+begin
+  if Text = '' then
+    raise EArgumentException.Create('TCycler: an empty pattern has nothing to hand out');
+  FText := Text;
+  FPos := 0;
+end;
+
+function TCycler.Peek: Char;
+begin
+  Exit( FText[FPos mod Length(FText) + 1] );
+end;
+
+function TCycler.Next: Char;
+begin
+  Result := Peek;
+  Inc(FPos);
+end;
+
+procedure TCycler.Reset;
+begin
+  FPos := 0;
+end;
+
+function TCycler.GetPos: Integer;
+begin
+  Exit( FPos );
+end;
+
 
 function Counts(const Xs: TArray<Integer>): TArray<TValueCount>;
 begin
