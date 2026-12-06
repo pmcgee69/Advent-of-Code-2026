@@ -8,7 +8,12 @@ program AoC2026_2_2;
 
   First, the table (the user, 7 Dec: "a cross table 6x6 of distance move starting at X moving to
   Y"): from a waypoint of colour X, the steps round roygbv to the next of colour Y, 1 to 6; Y = X
-  all the way round. }
+  all the way round.
+
+  Worked by hand from it (the user: "we'll use up all the uniform runs we can, then make the best
+  transition to the next run"): from red, every r is 6; then each colour in a run, its first the
+  step across, the rest 6. The input has no g, so the runs go r v b y o, the steps across 5, 5,
+  4, 5: 913 sixes and 19, 5497. Furthest below is the rule step by step, which agrees. }
 
 uses
   System.SysUtils, AoC2026.Lib, AoC2026_2_Data;
@@ -20,6 +25,29 @@ const
 function Dist(X, Y: Char): Integer;
 begin
   Result := (Pos(Y, Colours) - Pos(X, Colours) + 5) mod 6 + 1;
+end;
+
+// the rule, step by step: before each move, of the instructions left, the one that takes the
+// robot furthest; from red
+function Furthest(const Prog: string): Integer;
+begin
+  var Left: array[1..6] of Integer;
+  for var i := 1 to 6 do
+    Left[i] := 0;
+  for var C in Prog do
+    Inc(Left[Pos(C, Colours)]);
+  var Here := 'r';
+  Result := 0;
+  for var Step := 1 to Length(Prog) do
+  begin
+    var Best := 0;
+    for var i := 1 to 6 do
+      if (Left[i] > 0) and ((Best = 0) or (Dist(Here, Colours[i]) > Dist(Here, Colours[Best]))) then
+        Best := i;
+    Inc(Result, Dist(Here, Colours[Best]));
+    Dec(Left[Best]);
+    Here := Colours[Best];
+  end;
 end;
 
 begin
@@ -34,5 +62,8 @@ begin
       Write(Dist(X, Y):3);
     Writeln;
   end;
+  Writeln;
+  Writeln( ('rrbbyy: {} (by hand, 32)', Furthest('rrbbyy')) );
+  Writeln( ('Distance: {}', Furthest(Data)) );
   Readln;
 end.
