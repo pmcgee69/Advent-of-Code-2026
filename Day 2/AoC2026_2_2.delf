@@ -4,13 +4,35 @@ program AoC2026_2_2;
 { Advent of Code 2026, day 2, part 2.
 
   The same waypoints and program, its instructions rearranged: before each move the robot gets the
-  instruction that takes it furthest, of those left. (The rest of the puzzle's question, once we
-  have it.) }
+  instruction that takes it furthest, of those left.
+
+  First, the table (the user, 7 Dec: "a cross table 6x6 of distance move starting at X moving to
+  Y"): from a waypoint of colour X, the steps round roygbv to the next of colour Y, 1 to 6; Y = X
+  all the way round. }
 
 uses
   System.SysUtils, AoC2026.Lib, AoC2026_2_Data;
 
-begin
+const
+  Colours = 'roygbv';
 
+// from a waypoint of colour X to the next of colour Y: 1 to 6
+function Dist(X, Y: Char): Integer;
+begin
+  Result := (Pos(Y, Colours) - Pos(X, Colours) + 5) mod 6 + 1;
+end;
+
+begin
+  Write('   ');
+  for var Y in Colours do
+    Write(Y:3);
+  Writeln;
+  for var X in Colours do
+  begin
+    Write(X:3);
+    for var Y in Colours do
+      Write(Dist(X, Y):3);
+    Writeln;
+  end;
   Readln;
 end.
