@@ -1,0 +1,16 @@
+﻿{$APPTYPE CONSOLE}
+program AoC2026_2_2;
+
+{ Advent of Code 2026, day 2, part 2.
+
+  The same waypoints and program, its instructions rearranged: before each move the robot gets the
+  instruction that takes it furthest, of those left. (The rest of the puzzle's question, once we
+  have it.) }
+
+uses
+  System.SysUtils, AoC2026.Lib, AoC2026_2_Data;
+
+begin
+
+  Readln;
+end.
