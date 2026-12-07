@@ -45,6 +45,13 @@ end;
 
 {$inc const StepsTo = DelfTabulate(Dist)}
 
+// X.DistTo(C) is Dist(X, C), read from the table (the user, 7 Dec: "X.DistTo( colour ) =
+// Dist(x, colour)")
+function DistTo(X, C: TColour): Integer;
+begin
+  Result := StepsTo[X][C];
+end;
+
 // the rule, step by step: before each move, of the instructions left, the one that takes the
 // robot furthest; from red
 function Furthest(const Prog: string): Integer;
@@ -58,16 +65,15 @@ begin
   Result := 0;
   for var Step := 1 to Length(Prog) do
   begin
-    var Row := StepsTo[Here];               // Dist(Here, _), written down
     var Best := Here;
     var Found := False;
     for var K := Low(TColour) to High(TColour) do
-      if (LeftOf[K] > 0) and (not Found or (Row[K] > Row[Best])) then
+      if (LeftOf[K] > 0) and (not Found or (Here.DistTo(K) > Here.DistTo(Best))) then
       begin
         Best := K;
         Found := True;
       end;
-    Inc(Result, Row[Best]);
+    Inc(Result, Here.DistTo(Best));        // the user's Result += X.DistTo(colour); += isn't Delf yet
     Dec(LeftOf[Best]);
     Here := Best;
   end;
