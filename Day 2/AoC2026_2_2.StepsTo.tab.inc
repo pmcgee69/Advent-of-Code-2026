@@ -1,4 +1,4 @@
-{ DelfTabulate(Dist) in AoC2026_2_2.delf: made by delfc, not by hand, and remade when the text it's made from changes (hash 2674700e9367ac83) }
+{ DelfTabulate(Dist) in AoC2026_2_2.delf: made by delfc, not by hand, and remade when the text it's made from changes (hash 6e01ec2d9bc8983a) }
 const StepsTo: array[TColour] of array[TColour] of Integer = (
   (6, 1, 2, 3, 4, 5),
   (5, 6, 1, 2, 3, 4),

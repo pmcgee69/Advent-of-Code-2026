@@ -32,6 +32,11 @@ type
     function Here: Char;        // the character the cursor stands on
     function Peek: Char;        // the one after it, staying
     function Next: Char;        // one step on, then the character it stands on
+    // looking ahead without moving (the user, 7 Dec, part 2 "where it's snowing": "Coroutine gives
+    // back the distance >0 away for every colour"): the steps on to the next C, 1 up to the
+    // pattern's length; 0 when C isn't in the pattern
+    function Ahead(C: Char): Integer;
+    procedure Advance(N: Integer);    // N steps on
     procedure Reset;            // the cursor back on the first character
     property Pos: Integer read GetPos;
   end;
@@ -65,6 +70,19 @@ function TCycler.Next: Char;
 begin
   Inc(FPos);
   Exit( Here );
+end;
+
+function TCycler.Ahead(C: Char): Integer;
+begin
+  for var K := 1 to Length(FText) do
+    if FText[(FPos + K) mod Length(FText) + 1] = C then
+      Exit(K);
+  Exit(0);
+end;
+
+procedure TCycler.Advance(N: Integer);
+begin
+  Inc(FPos, N);
 end;
 
 procedure TCycler.Reset;

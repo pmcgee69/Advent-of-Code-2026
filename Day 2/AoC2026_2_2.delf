@@ -6,35 +6,72 @@ program AoC2026_2_2;
   The same waypoints and program, its instructions rearranged: before each move the robot gets the
   instruction that takes it furthest, of those left.
 
-  First, the table (the user, 7 Dec: "a cross table 6x6 of distance move starting at X moving to
-  Y"): from a waypoint of colour A, the steps round roygbv to the next of colour B, 1 to 6; B = A
-  all the way round.
+  Three versions (the user, 7 Dec: "A version where is snowing … Then tables version. Then the
+  thinked-out version"), each from any starting colour:
 
-  Worked by hand from it (the user: "we'll use up all the uniform runs we can, then make the best
-  transition to the next run"): from red, every r is 6; then each colour in a run, its first the
-  step across, the rest 6. The input has no g, so the runs go r v b y o, the steps across 5, 5,
-  4, 5: 913 sixes and 19, 5497. Furthest below is the rule step by step, which agrees.
+  1. Snowing: the robot can't see the plan, only look ahead. A bag of instructions; a TCycler
+     (Lib), the robot's place, gives the distance on to the next waypoint of each colour (Ahead);
+     the robot takes the furthest colour still in the bag, the cycler moves there (Advance).
+     The answer is where it ends, Pos.
 
-  The table is Dist written down (docs/todo-tables-are-functions.md §10a): Dist is the definition,
-  StepsTo its table, made by delfc at translate time (the $inc directive, DelfTabulate, BIG_TODO 20; the
-  user: "We define const 'roygbv'. We define Dist. Then we comptime the table and define the
-  partials as normal"), and used explicitly. A row, StepsTo[Here], is Dist(Here, _). }
+  2. Tables: Dist the definition, StepsTo its table made by delfc at translate time ($inc,
+     DelfTabulate, BIG_TODO 20; "We define const 'roygbv'. We define Dist. Then we comptime the
+     table"), X.DistTo(C) a look-up in it ("X.DistTo( colour ) = Dist(x, colour)").
+
+  3. Thought out: an instruction of the colour the robot is on is 6, the most there is, so each
+     colour is used up in one run; then the furthest is the colour just behind, so the runs go
+     backwards round roygbv, skipping missing colours. Each change of colour gives up as many as
+     it steps back (one back 5, two back 4), so all it gives up is how far back the last colour
+     is: 6 for every instruction, less the steps back from the start to the furthest-back colour
+     present. From red, the input's last is o, 5 back: 6 x 917 - 5 = 5497. From yellow the
+     colour 5 back is g, missing, so b, 4 back: 5498. }
 
 uses
   System.SysUtils, AoC2026.Lib, AoC2026_2_Data;
 
 type
   TColour = (Red, Orange, Yellow, Green, Blue, Violet);
+  TCounts = array[TColour] of Integer;
 
 const
   Letters = 'roygbv';      // each colour's letter, in TColour's order
 
-function ColourOf(C: Char): TColour;
+function LetterOf(K: TColour): Char;
+begin
+  Result := Letters[Ord(K) + 1];
+end;
+
+// how many of each colour the program has: the bag
+function Bag(const Prog: string): TCounts;
 begin
   for var K := Low(TColour) to High(TColour) do
-    if Letters[Ord(K) + 1] = C then
-      Exit(K);
-  raise EArgumentException.Create('not a waypoint colour: ' + C);
+    Result[K] := 0;
+  for var C in Prog do
+    for var K := Low(TColour) to High(TColour) do
+      if LetterOf(K) = C then
+        Inc(Result[K]);
+end;
+
+// 1. snowing: look ahead from where the robot stands, take the furthest still in the bag
+function Snowing(Start: TColour; const Prog: string): Integer;
+begin
+  var LeftOf := Bag(Prog);
+  var Robot := TCycler.Create(Letters);
+  Robot.Advance(Ord(Start));                       // on the first waypoint of the start's colour
+  for var Step := 1 to Length(Prog) do
+  begin
+    var Best := Start;
+    var Far := 0;
+    for var K := Low(TColour) to High(TColour) do
+      if (LeftOf[K] > 0) and (Robot.Ahead(LetterOf(K)) > Far) then
+      begin
+        Best := K;
+        Far := Robot.Ahead(LetterOf(K));
+      end;
+    Robot.Advance(Far);
+    Dec(LeftOf[Best]);
+  end;
+  Result := Robot.Pos - Ord(Start);
 end;
 
 // from a waypoint of colour A, the steps round to the next of colour B: 1 to 6
@@ -45,23 +82,17 @@ end;
 
 {$inc const StepsTo = DelfTabulate(Dist)}
 
-// X.DistTo(C) is Dist(X, C), read from the table (the user, 7 Dec: "X.DistTo( colour ) =
-// Dist(x, colour)")
+// X.DistTo(C) is Dist(X, C), read from the table
 function DistTo(X, C: TColour): Integer;
 begin
   Result := StepsTo[X][C];
 end;
 
-// the rule, step by step: before each move, of the instructions left, the one that takes the
-// robot furthest; from red
-function Furthest(const Prog: string): Integer;
+// 2. tables: the same rule, the distances looked up
+function Tables(Start: TColour; const Prog: string): Integer;
 begin
-  var LeftOf: array[TColour] of Integer;
-  for var K := Low(TColour) to High(TColour) do
-    LeftOf[K] := 0;
-  for var C in Prog do
-    Inc(LeftOf[ColourOf(C)]);
-  var Here := Red;
+  var LeftOf := Bag(Prog);
+  var Here := Start;
   Result := 0;
   for var Step := 1 to Length(Prog) do
   begin
@@ -73,26 +104,31 @@ begin
         Best := K;
         Found := True;
       end;
-    Inc(Result, Here.DistTo(Best));        // the user's Result += X.DistTo(colour); += isn't Delf yet
+    Inc(Result, Here.DistTo(Best));
     Dec(LeftOf[Best]);
     Here := Best;
   end;
 end;
 
+// 3. thought out: 6 for every instruction, less the steps back to the furthest-back colour present
+function ThoughtOut(Start: TColour; const Prog: string): Integer;
 begin
-  Write('   ');
-  for var B := Low(TColour) to High(TColour) do
-    Write(Letters[Ord(B) + 1]:3);
+  var LeftOf := Bag(Prog);
+  var Back := 0;                                   // steps back from the start, 1 to 5
+  for var K := Low(TColour) to High(TColour) do
+    if (LeftOf[K] > 0) and ((Ord(Start) - Ord(K) + 6) mod 6 > Back) then
+      Back := (Ord(Start) - Ord(K) + 6) mod 6;
+  Result := 6 * Length(Prog) - Back;
+end;
+
+begin
+  Writeln('rrbbyy, from red (by hand, 32): ', Snowing(Red, 'rrbbyy'), ' ', Tables(Red, 'rrbbyy'), ' ',
+          ThoughtOut(Red, 'rrbbyy'));
   Writeln;
-  for var A := Low(TColour) to High(TColour) do
-  begin
-    Write(Letters[Ord(A) + 1]:3);
-    for var D in StepsTo[A] do
-      Write(D:3);
-    Writeln;
-  end;
+  Writeln('start  snowing  tables  thought out');
+  for var S := Low(TColour) to High(TColour) do
+    Writeln(LetterOf(S):5, Snowing(S, Data):9, Tables(S, Data):8, ThoughtOut(S, Data):13);
   Writeln;
-  Writeln( ('rrbbyy: {} (by hand, 32)', Furthest('rrbbyy')) );
-  Writeln( ('Distance: {}', Furthest(Data)) );
+  Writeln( ('Distance: {}', Snowing(Red, Data)) );
   Readln;
 end.
