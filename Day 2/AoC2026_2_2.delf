@@ -1,4 +1,4 @@
-﻿{$APPTYPE CONSOLE}
+{$APPTYPE CONSOLE}
 program AoC2026_2_2;
 
 { Advent of Code 2026, day 2, part 2.
@@ -44,10 +44,10 @@ end;
 // how many of each colour the program has: the bag
 function Bag(const Prog: string): TCounts;
 begin
-  for var K := Low(TColour) to High(TColour) do
+  for var K in [TColour] do
     Result[K] := 0;
   for var C in Prog do
-    for var K := Low(TColour) to High(TColour) do
+    for var K in [TColour] do
       if LetterOf(K) = C then
         Inc(Result[K]);
 end;
@@ -62,7 +62,7 @@ begin
   begin
     var Best := Start;
     var Far := 0;
-    for var K := Low(TColour) to High(TColour) do
+    for var K in [TColour] do
       if (LeftOf[K] > 0) and (Robot.Ahead(LetterOf(K)) > Far) then
       begin
         Best := K;
@@ -98,7 +98,7 @@ begin
   begin
     var Best := Here;
     var Found := False;
-    for var K := Low(TColour) to High(TColour) do
+    for var K in [TColour] do
       if (LeftOf[K] > 0) and (not Found or (Here.DistTo(K) > Here.DistTo(Best))) then
       begin
         Best := K;
@@ -115,7 +115,7 @@ function ThoughtOut(Start: TColour; const Prog: string): Integer;
 begin
   var LeftOf := Bag(Prog);
   var Back := 0;                                   // steps back from the start, 1 to 5
-  for var K := Low(TColour) to High(TColour) do
+  for var K in [TColour] do
     if (LeftOf[K] > 0) and ((Ord(Start) - Ord(K) + 6) mod 6 > Back) then
       Back := (Ord(Start) - Ord(K) + 6) mod 6;
   Result := 6 * Length(Prog) - Back;
@@ -126,7 +126,7 @@ begin
           ThoughtOut(Red, 'rrbbyy'));
   Writeln;
   Writeln('start  snowing  tables  thought out');
-  for var S := Low(TColour) to High(TColour) do
+  for var S in [TColour] do
     Writeln(LetterOf(S):5, Snowing(S, Data):9, Tables(S, Data):8, ThoughtOut(S, Data):13);
   Writeln;
   Writeln( ('Distance: {}', Snowing(Red, Data)) );
